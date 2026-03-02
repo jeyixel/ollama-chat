@@ -12,6 +12,19 @@ app.use(bodyParser.json());
 // Enable CORS for all routes
 app.use(cors());
 
+app.get('/', (_req, res) => {
+  const codespaceName = process.env.CODESPACE_NAME;
+  const forwardingDomain = process.env.GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN;
+
+  if (codespaceName && forwardingDomain) {
+    const clientUrl = `https://${codespaceName}-8080.${forwardingDomain}`;
+    res.redirect(clientUrl);
+    return;
+  }
+
+  res.status(200).send('API server is running. Open the frontend on port 8080.');
+});
+
 app.post('/ollama', async (req, res) => {
     const ollamaResponse = await axios.post('http://localhost:11434/api/generate', {
         model: "mistral",

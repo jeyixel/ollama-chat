@@ -20,7 +20,7 @@ const App: React.FC = () => {
       setInputDisabled(true)
 
       setResponses([...responses, input])
-      const ollamaResponse = await axios.post('http://localhost:3000/ollama', {
+      const ollamaResponse = await axios.post('/ollama', {
         message: input,
         context: context
       })

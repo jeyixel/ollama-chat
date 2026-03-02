@@ -35,6 +35,14 @@ module.exports = {
     static: path.join(__dirname, 'dist'), // Serve from the 'dist' folder
     compress: true,
     port: 8080,
+    host: '0.0.0.0',
+    allowedHosts: 'all',
+    proxy: {
+      '/ollama': {
+        target: 'http://localhost:3000',
+        changeOrigin: true,
+      },
+    },
     open: true,
   },
   performance: {
